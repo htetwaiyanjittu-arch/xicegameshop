@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Xice Gaming Store</title>
+    <style>
+        :root { --main: #ffffff; --bg: #0d0d0d; --card: #1a1a1a; --btn: #ffffff; --text: #ffffff; --accent: #888; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); margin: 0; padding-bottom: 80px; }
+        .top-bar { background: #000; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #333; position: sticky; top: 0; z-index: 1000; }
+        
+        /* Coin Display with Photo */
+        .coin-display { background: #222; padding: 6px 15px; border-radius: 30px; border: 1px solid #444; color: white; font-weight: bold; display: flex; align-items: center; gap: 8px; box-shadow: 0 0 10px rgba(255,255,255,0.05); }
+        .coin-img { width: 20px; height: 20px; object-fit: contain; }
+        
+        .status-tag { font-size: 10px; padding: 2px 8px; border-radius: 4px; margin-left: 5px; }
+        .open { background: #2ecc71; color: white; }
+        .closed { background: #e74c3c; color: white; }
+
+        .page { display: none; padding: 15px; animation: fadeIn 0.3s; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .category-title { color: var(--main); border-left: 4px solid var(--main); padding-left: 10px; margin: 25px 0 10px; font-size: 16px; font-weight: bold; text-transform: uppercase; }
+        .item-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+        
+        .card { background: var(--card); border-radius: 10px; padding: 12px; text-align: center; border: 1px solid #222; cursor: pointer; transition: 0.2s; }
+        .card:active { transform: scale(0.96); background: #222; }
+        .card b { display: block; color: var(--main); font-size: 14px; }
+        .card span { font-size: 11px; color: var(--accent); }
+
+        input { width: 100%; padding: 14px; margin: 8px 0; border-radius: 8px; border: 1px solid #333; background: #111; color: white; box-sizing: border-box; outline: none; }
+        input:focus { border-color: #555; }
+        .btn { width: 100%; padding: 15px; background: var(--btn); border: none; border-radius: 8px; font-weight: bold; cursor: pointer; color: black; margin-top: 10px; text-transform: uppercase; }
+        .btn-red { background: #e74c3c; color: white; }
+        .btn-green { background: #2ecc71; color: white; }
+
+        #auth-page { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; box-sizing: border-box; }
+    </style>
+</head>
+<body>
+
+<div id="auth-page">
+    <h1 style="color:white; letter-spacing:8px; margin-bottom:5px;">XICE SHOP</h1>
+    <p style="color:#444; font-size:12px; margin-bottom:30px;">PREMIUM GAMING STORE</p>
+    <div style="width:100%">
+        <input type="text" id="auth-user" placeholder="Username">
+        <input type="password" id="auth-pass" placeholder="Password">
+        <button class="btn" onclick="handleAuth('login')">LOGIN</button>
+        <button class="btn" style="background:#111; color:white; border:1px solid #333;" onclick="handleAuth('register')">CREATE ACCOUNT</button>
+    </div>
+</div>
+
+<div class="top-bar">
+    <div onclick="openAdmin()" style="cursor:pointer;">
+        <b id="user-display">User</b>
+        <span id="shop-status-ui" class="status-tag"></span>
+    </div>
+    <div class="coin-display">
+        <img src="images/111.jpg" class="coin-img" alt="coin">
+        <span id="coin-balance">0</span> <small style="font-size:10px; color:#aaa;">XC</small>
+    </div>
+</div>
+
+<div id="home" class="page active">
+    <div style="background: #111; padding: 15px; border-radius: 12px; border: 1px dashed #333; margin-bottom: 25px;">
+        <p style="margin:0 0 10px; font-size:12px; color:#666; text-align:center;">REDEEM XICE COIN</p>
+        <input type="text" id="redeem-input" placeholder="Enter Code">
+        <button class="btn" style="padding:10px; font-size:12px;" onclick="checkRedeem()">CLAIM XC</button>
+    </div>
+    <div class="card" onclick="showPage('mlbb')" style="margin-bottom:12px; padding:30px; border: 1px solid #333;">
+        <h2 style="margin:0; letter-spacing:2px;">MOBILE LEGENDS</h2>
+    </div>
+    <div class="card" onclick="showPage('pubg')" style="padding:30px; border: 1px solid #333;">
+        <h2 style="margin:0; letter-spacing:2px;">PUBG MOBILE</h2>
+    </div>
+</div>
+
+<div id="mlbb" class="page">
+    <h3 class="category-title">Mobile Legends</h3>
+    <div class="card" onclick="buyItem('Weekly Pass', 590)" style="margin-bottom:15px; border: 1px solid #fff;">
+        <b>Weekly Diamond Pass</b><span>590 XC</span>
+    </div>
+
+    <p style="font-size:12px; color:var(--accent)">Double Diamonds</p>
+    <div class="item-grid">
+        <div class="card" onclick="buyItem('50+50 💎', 320)"><b>50+50</b><span>320 XC</span></div>
+        <div class="card" onclick="buyItem('150+150 💎', 960)"><b>150+150</b><span>960 XC</span></div>
+        <div class="card" onclick="buyItem('250+250 💎', 1600)"><b>250+250</b><span>1600 XC</span></div>
+        <div class="card" onclick="buyItem('500+500 💎', 3150)"><b>500+500</b><span>3150 XC</span></div>
+    </div>
+
+    <p style="font-size:12px; color:var(--accent)">Standard Diamonds</p>
+    <div class="item-grid">
+        <div class="card" onclick="buyItem('86 💎', 500)"><b>86 💎</b><span>500 XC</span></div>
+        <div class="card" onclick="buyItem('172 💎', 1000)"><b>172 💎</b><span>1000 XC</span></div>
+        <div class="card" onclick="buyItem('257 💎', 1450)"><b>257 💎</b><span>1450 XC</span></div>
+        <div class="card" onclick="buyItem('706 💎', 3800)"><b>706 💎</b><span>3800 XC</span></div>
+        <div class="card" onclick="buyItem('1049 💎', 5680)"><b>1049 💎</b><span>5680 XC</span></div>
+        <div class="card" onclick="buyItem('9288 💎', 46300)"><b>9288 💎</b><span>46300 XC</span></div>
+    </div>
+    <button class="btn" style="background:#111; color:white; border:1px solid #333;" onclick="showPage('home')">BACK</button>
+</div>
+
+<div id="pubg" class="page">
+    <h3 class="category-title">PUBG Mobile</h3>
+    <div class="item-grid">
+        <div class="card" onclick="buyItem('60 UC', 400)"><b>60 UC</b><span>400 XC</span></div>
+        <div class="card" onclick="buyItem('325 UC', 2200)"><b>325 UC</b><span>2200 XC</span></div>
+        <div class="card" onclick="buyItem('Elite Pass', 2390)"><b>Elite Pass</b><span>2390 XC</span></div>
+        <div class="card" onclick="buyItem('8100 UC', 42000)"><b>8100 UC</b><span>42000 XC</span></div>
+    </div>
+    <button class="btn" style="background:#111; color:white; border:1px solid #333;" onclick="showPage('home')">BACK</button>
+</div>
+
+<div id="admin" class="page">
+    <h3>Admin Control</h3>
+    <div style="background:#111; padding:15px; border-radius:10px; margin-bottom:20px; border: 1px solid #333;">
+        <p>Shop Status: <b id="status-text">OPEN</b></p>
+        <button class="btn btn-green" onclick="setShopStatus(true)">OPEN SHOP</button>
+        <button class="btn btn-red" onclick="setShopStatus(false)">CLOSE SHOP</button>
+    </div>
+    <input type="text" id="new-code" placeholder="Redeem Code Name">
+    <input type="number" id="new-val" placeholder="XC Amount">
+    <button class="btn" onclick="generateCode()">CREATE CODE</button>
+    <div id="code-list" style="margin-top:20px; font-size:12px; color:#444;"></div>
+    <button class="btn" style="background:#222; color:white" onclick="showPage('home')">EXIT ADMIN</button>
+</div>
+
+<div id="order-page" class="page">
+    <h3 id="order-title">Confirm Order</h3>
+    <input type="number" id="p-id" placeholder="Player ID">
+    <input type="number" id="z-id" placeholder="Zone ID (Optional)">
+    <button class="btn" id="confirm-btn">CONFIRM & PAY</button>
+</div>
+
+<script>
+    let users = JSON.parse(localStorage.getItem('xice_users')) || {};
+    let currentUser = sessionStorage.getItem('logged_user');
+    let redeemCodes = JSON.parse(localStorage.getItem('xice_redeems')) || {};
+    let isShopOpen = localStorage.getItem('shop_open') === 'false' ? false : true;
+
+    if(currentUser) { document.getElementById('auth-page').style.display = 'none'; updateUI(); }
+
+    function setShopStatus(status) {
+        isShopOpen = status;
+        localStorage.setItem('shop_open', status);
+        updateUI();
+        alert(status ? "ဆိုင်ဖွင့်လိုက်ပါပြီ ✅" : "ဆိုင်ပိတ်လိုက်ပါပြီ ❌");
+    }
+
+    function handleAuth(type) {
+        const u = document.getElementById('auth-user').value.trim();
+        const p = document.getElementById('auth-pass').value.trim();
+        if(!u || !p) return;
+        if(type === 'register') {
+            if(users[u]) { alert("Username exists!"); return; }
+            users[u] = { password: p, coins: 0 };
+            saveData(); alert("Success! Login now.");
+        } else {
+            if(users[u] && users[u].password === p) {
+                sessionStorage.setItem('logged_user', u); location.reload();
+            } else { alert("Wrong credentials!"); }
+        }
+    }
+
+    function updateUI() {
+        if(!currentUser) return;
+        document.getElementById('coin-balance').innerText = users[currentUser].coins;
+        document.getElementById('user-display').innerText = currentUser;
+        
+        const statusUI = document.getElementById('shop-status-ui');
+        const statusText = document.getElementById('status-text');
+        if(isShopOpen) {
+            statusUI.innerText = "OPEN";
+            statusUI.className = "status-tag open";
+            statusText.innerText = "OPEN";
+        } else {
+            statusUI.innerText = "CLOSED";
+            statusUI.className = "status-tag closed";
+            statusText.innerText = "CLOSED";
+        }
+
+        let h = "<b>Active Codes:</b><br>";
+        for(let c in redeemCodes) h += `🎫 ${c} (${redeemCodes[c]} XC)<br>`;
+        document.getElementById('code-list').innerHTML = h;
+    }
+
+    function showPage(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo(0,0);
+    }
+
+    function openAdmin() {
+        if(prompt("Admin Password?") === "xice_htetwaiyan_2012") showPage('admin');
+    }
+
+    function generateCode() {
+        const c = document.getElementById('new-code').value.toUpperCase();
+        const v = parseInt(document.getElementById('new-val').value);
+        if(c && v) { redeemCodes[c] = v; saveData(); updateUI(); alert("Generated!"); }
+    }
+
+    function checkRedeem() {
+        const input = document.getElementById('redeem-input').value.toUpperCase();
+        if(redeemCodes[input]) {
+            users[currentUser].coins += redeemCodes[input];
+            delete redeemCodes[input]; saveData(); updateUI();
+            alert("XC Added!");
+            document.getElementById('redeem-input').value = "";
+        } else { alert("Invalid Code"); }
+    }
+
+    function buyItem(name, cost) {
+        if(!isShopOpen) {
+            alert("⚠️ ဆိုင်ပိတ်ထားပါသည်! ဆိုင်ဖွင့်ချိန်မှ ပြန်လည်ဝယ်ယူပေးပါ။");
+            return;
+        }
+        if(users[currentUser].coins < cost) { alert("XC မလုံလောက်ပါ"); return; }
+        showPage('order-page');
+        document.getElementById('order-title').innerText = name;
+        document.getElementById('confirm-btn').onclick = function() {
+            const pid = document.getElementById('p-id').value;
+            if(!pid) return;
+
+            const token = "8548253830:AAHt3cn9dLnZ90Hqu0PH8crPxrI518I5x8E";
+            const chatId = "7912402443";
+            const msg = `🛒 *ORDER!*%0AUser: ${currentUser}%0AItem: ${name}%0AID: ${pid}%0ACost: ${cost} XC`;
+
+            fetch(`https://api.telegram.org/bot${token}/sendMessage?chat_id=${chatId}&text=${msg}&parse_mode=Markdown`)
+            .then(() => {
+                users[currentUser].coins -= cost;
+                saveData(); updateUI();
+                alert("✅ ဝယ်ယူမှုတင်ပြပြီးပါပြီ။ \n\nဖြည့်သွင်းပေးနေပါသည် (၂ မိနစ်-၅ မိနစ် ကြာနိုင်ပါသည်)။");
+                showPage('home');
+            });
+        };
+    }
+
+    function saveData() {
+        localStorage.setItem('xice_users', JSON.stringify(users));
+        localStorage.setItem('xice_redeems', JSON.stringify(redeemCodes));
+    }
+</script>
+</body>
+</html>
